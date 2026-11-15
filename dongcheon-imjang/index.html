@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>[hidden]{display:none!important}body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>동천 임장 체크리스트</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 레이아웃: 휴대폰 한 손 사용. 위 고정 진행 막대 → 동선 순서대로 단지 카드 → 항목마다 카페 주장·확인 방법·판정 버튼·메모 */
+:root{--bg:#f7f9fb;--card:#ffffff;--fg:#15202b;--mute:#5a6775;--line:#dbe2e9;--accent:#1f5fa8;--ok:#1d7a4a;--ok-bg:#e3f3ea;--no:#a2470f;--no-bg:#fbeadf;--na-bg:#eef1f4;
+--sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161c;--card:#18202a;--fg:#e8edf2;--mute:#9aa7b4;--line:#2c3743;--accent:#7db2ee;--ok:#7fd1a3;--ok-bg:#16301f;--no:#f0a26a;--no-bg:#3a2416;--na-bg:#222b35;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161c;--card:#18202a;--fg:#e8edf2;--mute:#9aa7b4;--line:#2c3743;--accent:#7db2ee;--ok:#7fd1a3;--ok-bg:#16301f;--no:#f0a26a;--no-bg:#3a2416;--na-bg:#222b35;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 15.5px/1.6 var(--sans);word-break:keep-all;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:680px;margin:0 auto;padding-block:16px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+.wrap>*{min-width:0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.top h1{font-size:19px;margin:0;letter-spacing:-.01em}
+.prog{display:flex;align-items:center;gap:10px;margin-top:6px;font:500 13px var(--mono);color:var(--mute)}
+.bar{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.jump a{font-size:12.5px;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.jump a b{font:500 11.5px var(--mono);color:var(--mute);margin-left:4px}
+.intro{font-size:14px;color:var(--mute);margin:0}
+section h2{font-size:20px;margin:0 0 2px;letter-spacing:-.01em}
+.where{font-size:13px;color:var(--mute);margin:0 0 10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 13px;display:grid;gap:7px;margin-bottom:9px}
+.item[data-s="ok"]{border-color:var(--ok)}
+.item[data-s="no"]{border-color:var(--no)}
+.tag{font:500 11.5px var(--mono);color:var(--mute);letter-spacing:.02em}
+.claim{margin:0;font-size:15px;line-height:1.5}
+.claim q{quotes:"“" "”"}
+.src{font-size:12.5px;color:var(--mute)}
+.src a{color:var(--accent)}
+.how{margin:0;font-size:14px;line-height:1.5;padding-left:10px;border-left:2px solid var(--accent)}
+.how b{font-weight:500}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btns button{font:500 13.5px var(--sans);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:7px;padding:7px 12px;min-height:38px;cursor:pointer}
+.btns button[aria-pressed="true"][data-v="ok"]{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.btns button[aria-pressed="true"][data-v="no"]{background:var(--no-bg);border-color:var(--no);color:var(--no)}
+.btns button[aria-pressed="true"][data-v="na"]{background:var(--na-bg);border-color:var(--mute);color:var(--mute)}
+.btns button:focus-visible,textarea:focus-visible,.jump a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+textarea{width:100%;min-height:38px;resize:vertical;font:400 14px var(--sans);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 9px}
+.common{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.common ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+.foot{font-size:12.5px;color:var(--mute)}
+.reset{font:500 13px var(--sans);background:none;border:1px solid var(--line);color:var(--mute);border-radius:7px;padding:6px 10px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>동천 임장 체크리스트</h1>
+    <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 / 0</span></div>
+    <nav class="jump" id="jump"></nav>
+  </div>
+
+  <p class="intro">카페·블로그에서 주민과 임장객이 남긴 말을 현장에서 하나씩 확인하는 목록입니다. 동선 순서대로 놓았습니다. 항목마다 <b>맞음 / 다름 / 못 봄</b>을 누르고 메모를 남기세요. 기록은 이 휴대폰 브라우저에만 저장됩니다.</p>
+
+  <div class="common">
+    <b>공통 준비</b>
+    <ul>
+      <li>휴대폰 스톱워치로 걷는 시간을 잽니다. 기준은 성인 보통 걸음입니다.</li>
+      <li>정류장에서는 노선 번호와 도착 안내판의 남은 시간을 사진으로 남깁니다.</li>
+      <li>단지 안 커뮤니티와 지하주차장은 외부인이 못 들어갈 수 있습니다. 안내판, 입구, 지상만 봐도 됩니다.</li>
+      <li>일요일이라 평일 출근길 정체와 등원 시간 분위기는 볼 수 없습니다. 해당 항목은 "못 봄"으로 두고 평일에 다시 확인하세요.</li>
+    </ul>
+  </div>
+
+  <div id="list"></div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <p class="foot">출처: 네이버 카페·블로그 (2026-11-07 조사), 거리·시간은 카카오 지도 기준.</p>
+    <button class="reset" id="reset" type="button">기록 지우기</button>
+  </div>
+  <p class="foot" id="resetmsg" hidden>한 번 더 누르면 모든 기록이 지워집니다.</p>
+</div>
+
+<script>
+const DATA = [
+ {id:'dz', name:'① 동천자이', where:'2018.08 · 1,437세대 · 주차는 동천프라자나 하나로마트 쪽 상가', items:[
+  {t:'단지', c:'단지 안 둘레길이 거의 1km, 지상에 차가 없어 아이랑 산책하기 완벽', s:'거주자 2020', u:'https://cafe.naver.com/rainup/2244736', how:'둘레길을 한 바퀴 걸으며 시간을 잽니다(1km면 15분 안팎). <b>지상에 차가 다니는 구간</b>이 있는지 봅니다.'},
+  {t:'단지', c:'계절마다 정원이 예쁘다, 조경이 최고의 매력', s:'거주자 2020 댓글', u:'https://cafe.naver.com/rainup/2244736', how:'센트럴자이 조경과 나란히 비교할 수 있게 사진 3장을 찍어 둡니다.'},
+  {t:'초등', c:'동천초가 길 건너, 아침에 초등·유치원생으로 바글바글', s:'카페 2020 · 2024', u:'https://cafe.naver.com/jaegebal/5317141', how:'단지 출입구에서 동천초 정문까지 걸어 시간을 잽니다. <b>건너는 횡단보도 수, 신호등 유무, 차량 통행량</b>을 적습니다.'},
+  {t:'역', c:'동천역까지 걸어서 12분, 동천초·임창정세겹살 경유하면 15분', s:'거주자 2025', u:'https://cafe.naver.com/dkdlfjsrmfla/29679', how:'한 명만 걸어 봅니다. <b>15분 이내면 거주자 말이 맞음</b>, 20분 가까우면 "도보 20분" 쪽 말이 맞습니다.'},
+  {t:'역', c:'반론: 동천자이는 마을버스 이용이 불편하다 / 동 바로 앞이 버스정류장', s:'카페 2024 댓글 양쪽', u:'https://cafe.naver.com/jaegebal/5170922', how:'단지 앞 정류장 위치, <b>노선 번호와 개수</b>, 도착 안내판의 배차를 확인해 사진을 찍습니다.'},
+  {t:'상권', c:'초등 학원 걱정 없음: 동천프라자 7층 상가에 국영수·예체능 학원이 많다', s:'거주자 2023', u:'https://cafe.naver.com/jaegebal/4458328', how:'동천프라자 1층 층별 안내판에서 <b>학원 수</b>를 세고 사진을 찍습니다. 소아과가 있는지도 봅니다.'},
+  {t:'상권', c:'병원·은행·마트는 도보 10분, 단지 앞 스트리트몰과 하나로마트', s:'카페 2024', u:'https://cafe.naver.com/jaegebal/5317141', how:'하나로마트까지 걸어 봅니다. 가장 가까운 <b>소아과</b> 간판을 찾습니다.'},
+  {t:'입지', c:'거리상 외지다 / 고기리 초입이라 조용하다', s:'카페 2017 · 2023', u:'https://cafe.naver.com/jaegebal/4458328', how:'단지 바깥 길을 한 바퀴 돌며 소음, 인적, 주변이 공터인지 상가인지 느낌을 적습니다.'},
+  {t:'조망', c:'104동 앞이 오피스텔 예정 부지', s:'카페 2024', u:'https://cafe.naver.com/jaegebal/5317141', how:'104동 앞에 공터나 공사 안내판이 있는지, 몇 층 높이로 지을지 안내판을 사진으로 남깁니다. <b>101동이 선호동</b>이라는 말도 위치를 보고 이유를 짐작해 봅니다.'},
+  {t:'지형', c:'부지가 반듯하고 평지', s:'카페 2017', u:'https://cafe.naver.com/rainup/1151893', how:'유모차를 민다고 생각하고 정문에서 가장 먼 동까지 경사가 있는지 봅니다.'},
+  {t:'주차', c:'입주 초 주차장 부족 영상이 돌았음 (세대당 1.29대)', s:'카페 2016', u:'https://cafe.naver.com/grangxi/2641', how:'일요일 오후 단지 주변 도로에 <b>불법 주차</b>가 많은지 봅니다. 지하주차장에 들어갈 수 있으면 빈자리를 봅니다.'},
+ ]},
+ {id:'cz', name:'② 동천센트럴자이', where:'2019.05 · 1,057세대 · 동천자이에서 차로 4분, 걸어서 약 15분', items:[
+  {t:'단지', c:'조경이 예술, 지상에 차가 없어 아이들 뛰놀기 좋다', s:'거주자 2025 · 카페 2025', u:'https://cafe.naver.com/jaegebal/5942792', how:'동천자이에서 찍은 사진과 비교합니다. <b>34평 2.5억 차이를 낼 만큼 다른지</b> 한 줄로 적습니다.'},
+  {t:'역', c:'동천역 도보 15~17분, 역세권은 아니지만 걸어갈 수는 있다', s:'거주자 2025', u:'https://cafe.naver.com/dkdlfjsrmfla/29679', how:'한 명만 정문에서 동천역까지 걸어 시간을 잽니다. 동천자이에서 잰 시간과의 <b>차이(카페에선 2~3분)</b>를 적습니다.'},
+  {t:'초등', c:'동천초까지 도보 7분 / 정문까지 걸어가는 길이 좀 그렇다', s:'거주자 2025 · 카페 2023', u:'https://cafe.naver.com/jaegebal/4546998', how:'동천초 정문까지 걸어 시간을 재고, <b>인도 폭, 차도를 건너는 곳, 공사장, 어두운 구간</b>이 있는지 봅니다.'},
+  {t:'상권', c:'주변 상권은 포레나 상가 쪽에만 모여 있다, 다소 빈약하다', s:'거주자 2025 · 카페 2023', u:'https://cafe.naver.com/dkdlfjsrmfla/29679', how:'정문에서 5분 안에 걸어서 닿는 <b>편의점, 카페, 소아과, 마트</b>를 셉니다.'},
+  {t:'학교', c:'근처에 중학교가 없다, 학원은 수지구청이나 분당 셔틀', s:'중개 블로그 2025', u:'https://blog.naver.com/drims12/223925041961', how:'단지 앞에 <b>학원 셔틀이 서는 곳</b>이 있는지, 손곡중 방향 길을 봅니다.'},
+  {t:'단지', c:'단지 안에 단차가 있다 (블로그 사진)', s:'블로그', u:'https://blog.naver.com/bokthanks1030/223128317196', how:'단지 안 계단, 경사로, 엘리베이터가 있는 곳을 확인합니다.'},
+ ]},
+ {id:'ep', name:'③ 래미안이스트팰리스 (점심 포함)', where:'2010.05 · 4개 단지 2,393세대 · 세계로마트 동천점 주변에 주차', items:[
+  {t:'상권', c:'동천 중심 상권이 이팰 앞: 소아과, 한의원, 은행, 스타벅스, 세계로마트', s:'매수자 2026', u:'https://cafe.naver.com/rainup/3494014', how:'점심 먹으며 상가 간판에서 <b>소아과·이비인후과 수, 은행, 큰 마트</b>를 확인합니다. 2단지 정문에서 마트까지 걸어 봅니다.'},
+  {t:'초등', c:'초품아·중품아: 한빛초·한빛중이 단지에 붙어 있다', s:'매수자 2026 · 카페 2024', u:'https://cafe.naver.com/rainup/3494014', how:'3단지 입구에서 한빛초 정문, 한빛중까지 걸어 시간을 잽니다. <b>차도를 건너는지</b> 봅니다.'},
+  {t:'주차', c:'세대당 2대급, 늘 자리가 여유롭다', s:'거주자 2025', u:'https://cafe.naver.com/jaegebal/5815059', how:'일요일 오후에 지상·지하 주차장 <b>빈자리 비율</b>을 봅니다(들어갈 수 있으면). 신축 세 곳과 비교합니다.'},
+  {t:'단지', c:'반론: 지상에 차가 다니고 단지가 도로로 쪼개져 산책하기 별로', s:'카페 2026 댓글', u:'https://cafe.naver.com/rainup/3494014', how:'2·3단지 안을 걸으며 <b>지상 차로와 지상 주차</b>가 얼마나 있는지, 아이가 뛰어다닐 만한지 봅니다.'},
+  {t:'지형', c:'평지가 아니라 경사, 3단지 입구 경사 / 4단지는 눈 오면 커브길이 미끄럽다', s:'카페 2021 · 2023 · 2026', u:'https://cafe.naver.com/rainup/2392729', how:'3단지 입구는 걸어서, 4단지 진입로 커브는 <b>차로</b> 지나가 봅니다. 겨울에 유모차와 운전이 괜찮을지 판단합니다.'},
+  {t:'교통', c:'마을버스 3개 노선, 동천·미금 10분 안 / 반론: 노선 2~3개, 스쿨존이라 아침에 10분 안에 못 간다', s:'카페 2026 댓글 양쪽', u:'https://cafe.naver.com/rainup/3494014', how:'정류장 <b>노선 수</b>와 배차, 동천역 방향 길에 <b>스쿨존 구간</b>이 얼마나 긴지 봅니다. 출근 시간 정체는 평일에 확인합니다.'},
+  {t:'조망', c:'조경은 탑급인데 4단지 저층은 바로 앞이 옹벽', s:'카페 2026 댓글', u:'https://cafe.naver.com/jaegebal/6188099', how:'4단지를 차로 돌며 <b>옹벽에 가까운 동</b>이 어디인지 보고 동 번호를 적어 둡니다.'},
+  {t:'커뮤니티', c:'단지별 사우나에, 4단지에 수영복 입는 대형 스파', s:'매수자 2026', u:'https://cafe.naver.com/rainup/3492564', how:'커뮤니티 입구와 안내판을 찾아 사진을 찍습니다.'},
+  {t:'관리비', c:'55평 여름·겨울 관리비 100만 원 가까이 / 2단지 평균 35만 원, 겨울 42만 원 이상', s:'거주자 2025 · 분석글 2025', u:'https://cafe.naver.com/jaegebal/5815059', how:'중개사무소가 열려 있으면 <b>평형별 최근 관리비 고지서</b>를 물어봅니다. 40평대 기준 금액을 적습니다.'},
+  {t:'교통', c:'광역버스 정류장과 마을버스 증차를 주민이 추진 중', s:'카페 2026 댓글 2건', u:'https://cafe.naver.com/rainup/3492564', how:'단지 게시판이나 현수막에 관련 안내가 있는지 봅니다.'},
+ ]},
+ {id:'ef', name:'④ 더샵동천이스트포레', where:'2020.03 · 980세대 · 이팰에서 차로 6분', items:[
+  {t:'지형', c:'언덕 위 단지, 동 사이 높이 차이가 아파트 4~5층, 경사로에 엘리베이터', s:'임장기 2022 · 거주자 2024', u:'https://cafe.naver.com/wecando7/6382580', how:'<b>차로 올라가</b> 뒷동까지 가 봅니다. 엘리베이터 위치와 대기 시간, 유모차 동선을 봅니다.'},
+  {t:'동', c:'앞동(101~105동)은 경사 부담이 적고 상가·정류장이 가깝다', s:'평판 리포트(11/3)', how:'앞동과 뒷동에서 각각 정문 상가까지 걷는 시간을 비교합니다.'},
+  {t:'버스', c:'수지중학교 정류장 버스가 5분 간격, 9개 노선이 트램처럼', s:'거주자 2021 · 카페 2022', u:'https://cafe.naver.com/rainup/2943668', how:'정류장 안내판에서 <b>노선 수와 다음 버스 도착 시간</b>을 사진으로 남깁니다.'},
+  {t:'학교', c:'수지중·수지고·동천도서관이 도보 5분', s:'카페 2026', u:'https://cafe.naver.com/jaegebal/6396859', how:'정문에서 수지중 정문, 동천도서관까지 걸어 시간을 잽니다.'},
+  {t:'초등', c:'풍덕초 도보 10분 / 삼성4차로 질러가면 동센자와 비슷', s:'카페 2026 댓글 논쟁', u:'https://cafe.naver.com/jaegebal/6475951', how:'풍덕초까지 지름길로 걸어 봅니다. <b>10분 넘으면 초품아 아님</b>이 맞습니다.'},
+  {t:'상권', c:'언덕 위 놀이터는 좋지만 상가까지 너무 멀다', s:'임장기 2022', u:'https://cafe.naver.com/wecando7/6382580', how:'뒷동에서 상가까지 걸어서 시간을 잽니다.'},
+  {t:'주차', c:'등록 차량이 많아 주차가 어렵다 (세대당 1.25대)', s:'카페 2025', u:'https://cafe.naver.com/represent20/9330', how:'단지 주변 도로의 <b>불법 주차</b>를 봅니다.'},
+  {t:'하자', c:'지하주차장에 빗물이 샌 듯한 흔적 / 입구 경사 개선 공사 중', s:'카페 2025 · 2026', u:'https://cafe.naver.com/jaegebal/6396859', how:'들어갈 수 있으면 지하주차장 천장의 물 자국, 입구의 공사 안내판을 봅니다.'},
+  {t:'아이', c:'단지 안 국공립 어린이집, 등산로 연결', s:'카페 2022', u:'https://cafe.naver.com/rainup/2908935', how:'어린이집 위치와 등산로 입구를 확인합니다.'},
+ ]},
+ {id:'ex', name:'가는 김에 들를 곳', where:'카카오 지도 기준 위치 · 단지별 가까운 순서', items:[
+  {t:'동천자이 옆', c:'동막천 산책로 (약 370m) · 동천동근린공원 (약 240m, 농구장)', s:'동천자이 평판: "동막천 수변공원"', how:'유모차로 갈 수 있는 길인지, 공원 놀이터가 아이 나이에 맞는지 봅니다.'},
+  {t:'동천자이 앞', c:'주말에 고기리 카페·맛집 가는 차로 고기로가 막히는가', s:'관찰 항목 (카페 글 없음)', how:'일요일 오후 동천자이 앞 고기로의 차량 흐름을 5분만 봅니다. 고기리 카페거리는 단지에서 약 2km입니다. 주말 나들이 동선에 영향이 있는지 판단합니다.'},
+  {t:'센트럴 옆', c:'피터소아청소년과 (고기로45번길 40, 센트럴에서 약 200m)', s:'카카오 지도', how:'간판과 진료 시간(주말·야간)을 사진으로 남깁니다. 동천자이에서 가장 가까운 소아과입니다.'},
+  {t:'센트럴 옆', c:'동천역 쪽 구축 상권: "오래되고 시골 느낌나는 상권과 좁은 도로"', s:'임장기 2022', u:'https://cafe.naver.com/fieldlearning/98122', how:'동천디이스트 상가와 동문그린 상가를 차로 지나가며 분위기를 봅니다.'},
+  {t:'이팰 옆', c:'동천이안 소아청소년과 (손곡로 100, 이팰 2단지에서 약 110m) · 세계로마트 동천점 (약 110m)', s:'카카오 지도 · 매수자 2026', u:'https://cafe.naver.com/rainup/3494014', how:'소아과 진료 시간, 대기 분위기를 봅니다. 마트는 규모와 주차장만 확인해도 됩니다.'},
+  {t:'이팰 옆', c:'손곡어린이공원 · 써니밸리 상가 (동천 학원·상권)', s:'카페 2023', u:'https://cafe.naver.com/jaegebal/4458328', how:'"초등 저학년은 써니밸리나 이팰 2단지가 편하다"는 말이 맞는지, 상가 학원 수를 봅니다.'},
+  {t:'동네 전체', c:'물류센터 3곳: 쿠팡 용인3캠프(손곡로 31), 오리온수지물류센터(수지로 490), 그랜드백화점 물류센터(문인로 30-1)', s:'카페 2017~2020: "물류센터가 발목 잡는다"', u:'https://cafe.naver.com/rainup/2244736', how:'이팰에서 이스트포레로 가는 길에 쿠팡 캠프 앞을 지나가 봅니다. <b>배송 차량이 다니는 길이 통학로와 겹치는지</b>, 트럭 소음이 단지까지 들릴 거리인지 봅니다.'},
+  {t:'포레 옆', c:'수지메디파크 (수풍로 65, 이스트포레에서 약 400m): 이비인후과, 내과, 정형외과, 소아치과, 약국, 학원', s:'카카오 지도 · 이스트포레 평판 리포트', how:'카카오 목록에는 <b>소아청소년과가 안 보였습니다.</b> 층별 안내판에서 소아과가 있는지, 주말·야간 진료를 하는 곳이 있는지 사진으로 남깁니다. 다이소도 같은 건물입니다.'},
+  {t:'포레 옆', c:'동천체육공원 (약 440m) · 동천청소년문화의집 (수풍로71번길 22)', s:'카페 2026: "체육공원도 도보권"', u:'https://cafe.naver.com/jaegebal/6475951', how:'아이와 쓸 만한 운동장·놀이터가 있는지, 청소년문화의집 프로그램 안내를 봅니다.'},
+  {t:'포레 옆', c:'키즈카페 2곳 (수풍로 107, 이스트포레에서 약 130m) · 동천동 쪽은 꽀잼키즈룸(동천로 37)', s:'카카오 지도', how:'비 오는 날 갈 곳이 가까운지 위치만 확인합니다.'},
+ ]},
+ {id:'bk', name:'중개사무소에 물어볼 것', where:'열린 곳이 있으면 동천자이 앞, 이팰 앞 각 1곳', items:[
+  {t:'매물', c:'지금 34평·40평대 매물과 가격대', s:'질문', how:'단지별로 <b>최저가 동·층</b>과 그 이유(저층, 옹벽, 향)를 물어 적습니다.'},
+  {t:'일정', c:'원하는 잔금 시기(예: 3~4개월 뒤)에 맞출 수 있는 매물이 보통 있는가', s:'질문', how:'빈집, 갈아타는 매도인 비율이 어떤지 물어봅니다.'},
+  {t:'비용', c:'중개보수 요율, 토허 신청 대행, 가계약금 관행', s:'질문', how:'"0.4%로 생각하는데 가능한가요?"라고 먼저 말해 반응을 봅니다.'},
+ ]},
+];
+const KEY='dongcheon-imjang-public-v1';
+let st={};
+try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
+const save=()=>{ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+const esc=s=>s.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+function render(){
+  const list=document.getElementById('list');
+  list.innerHTML=DATA.map(sec=>`<section id="${sec.id}"><h2>${sec.name}</h2><p class="where">${sec.where}</p>`+
+    sec.items.map((it,i)=>{const k=sec.id+i, v=(st[k]||{}).v||'', n=(st[k]||{}).n||'';
+      return `<div class="item" data-s="${v}" data-k="${k}"><span class="tag">${it.t}</span>`+
+      `<p class="claim"><q>${it.c}</q></p>`+
+      `<span class="src">${it.u?`<a href="${it.u}" target="_blank" rel="noopener">${it.s}</a>`:it.s}</span>`+
+      `<p class="how">${it.how}</p>`+
+      `<div class="btns">${[['ok','맞음'],['no','다름'],['na','못 봄']].map(([bv,bl])=>`<button type="button" data-v="${bv}" aria-pressed="${v===bv}">${bl}</button>`).join('')}</div>`+
+      `<textarea id="n-${k}" rows="1" placeholder="메모 (걸린 시간, 노선 번호 등)">${esc(n)}</textarea></div>`;}).join('')+`</section>`).join('');
+  progress();
+}
+function progress(){
+  let tot=0,done=0; const jump=[];
+  DATA.forEach(sec=>{let d=0; sec.items.forEach((_,i)=>{tot++; if((st[sec.id+i]||{}).v){done++;d++;}});
+    jump.push(`<a href="#${sec.id}">${sec.name.replace(/ \(.*\)/,'')}<b>${d}/${sec.items.length}</b></a>`);});
+  document.getElementById('pbar').style.width=(tot?done/tot*100:0)+'%';
+  document.getElementById('ptxt').textContent=`${done} / ${tot}`;
+  document.getElementById('jump').innerHTML=jump.join('');
+}
+document.getElementById('list').addEventListener('click',e=>{
+  const b=e.target.closest('.btns button'); if(!b) return;
+  const item=b.closest('.item'), k=item.dataset.k, v=b.dataset.v;
+  st[k]=st[k]||{}; st[k].v = st[k].v===v ? '' : v; save();
+  item.dataset.s=st[k].v; item.querySelectorAll('.btns button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.v===st[k].v));
+  progress();
+});
+document.getElementById('list').addEventListener('input',e=>{
+  if(e.target.tagName!=='TEXTAREA') return;
+  const k=e.target.closest('.item').dataset.k; st[k]=st[k]||{}; st[k].n=e.target.value; save();
+});
+let armed=false;
+document.getElementById('reset').addEventListener('click',()=>{
+  const m=document.getElementById('resetmsg');
+  if(!armed){armed=true; m.hidden=false; setTimeout(()=>{armed=false; m.hidden=true;},4000); return;}
+  st={}; save(); armed=false; m.hidden=true; render();
+});
+render();
+</script>
+
+</body>
+</html>
