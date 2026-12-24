@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>성탄절 아이랑 나들이</title>
+<meta name="claude:search" content="두 돌 무렵 아이 둘과 어른 넷이 크리스마스 당일에 갈 만한 수도권 나들이 장소를 옆으로 넘겨 보는 카드로 정리한 모바일 안내. 장소별 운영 시간, 어른 4명 입장료, 주차, 좋은 점과 주의할 점, 추천 하루 코스, 트리와 크리스마스 마켓 명소를 담았다. 전구 장식과 눈 내리는 밤, 짙은 초록과 빨강, 금색으로 꾸민 스와이프형 가족 나들이 가이드.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#08251b;--pine:#0e3a2b;--pine2:#15503c;--red:#d92b3a;--red2:#ef5a48;--gold:#f3c454;--snow:#fbfaf6;--mint:#a8cdbd;--ink:#16302a;--muted:#5d7268}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:#fff;font:16px/1.5 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+h1,h2,h3{font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+svg.i{width:1em;height:1em;vertical-align:-.12em}
+
+/* 위쪽: 전구 장식 + 메뉴 */
+.top{position:relative;z-index:4;background:var(--pine);padding-top:env(safe-area-inset-top,0px)}
+.lights{height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='26'%3E%3Cpath d='M0 4 Q30 16 60 4 T120 4 T180 4' stroke='%23284d3f' stroke-width='2' fill='none'/%3E%3Cg%3E%3Crect x='27' y='8' width='6' height='5' rx='1' fill='%23284d3f'/%3E%3Cellipse cx='30' cy='18' rx='5' ry='7' fill='%23ef5a48'/%3E%3Cellipse cx='28.5' cy='16' rx='1.6' ry='2.6' fill='%23ffd9d2'/%3E%3C/g%3E%3Cg%3E%3Crect x='87' y='8' width='6' height='5' rx='1' fill='%23284d3f'/%3E%3Cellipse cx='90' cy='18' rx='5' ry='7' fill='%23f3c454'/%3E%3Cellipse cx='88.5' cy='16' rx='1.6' ry='2.6' fill='%23fff3c9'/%3E%3C/g%3E%3Cg%3E%3Crect x='147' y='8' width='6' height='5' rx='1' fill='%23284d3f'/%3E%3Cellipse cx='150' cy='18' rx='5' ry='7' fill='%237fe0b0'/%3E%3Cellipse cx='148.5' cy='16' rx='1.6' ry='2.6' fill='%23e3fff1'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0/180px 26px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;color:var(--mint);background:transparent;border:0;border-radius:999px;padding:0 12px;min-height:36px;font-size:15px}
+.tabs button[aria-current=true]{background:var(--gold);color:var(--pine);font-weight:700}
+
+/* 넘김 영역 */
+.deck{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;background:radial-gradient(120% 60% at 50% 0%,#12452f 0%,var(--night) 70%)}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overscroll-behavior-y:contain;padding:18px 18px 56px}
+.in{max-width:520px;margin:0 auto}
+.kick{display:flex;align-items:center;gap:6px;color:var(--gold);font-size:14px;margin:0 0 6px}
+.slide h2{font-size:clamp(28px,8vw,36px);color:#fff;margin-bottom:6px}
+.sub{color:var(--mint);font-size:15px;margin:0 0 16px}
+.paper{background:var(--snow);color:var(--ink);border-radius:20px;padding:16px;box-shadow:0 12px 28px #0007}
+
+/* 눈 */
+.snow{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(18px,105vh)}}
+.drift{position:fixed;left:0;right:0;z-index:2;pointer-events:none;height:22px;bottom:var(--fh,72px)}
+.drift svg{display:block;width:100%;height:100%}
+
+/* 표지 */
+.cover{display:flex;flex-direction:column;text-align:center;padding-top:10px}
+.cover .in{display:flex;flex-direction:column;align-items:center;width:100%;flex:1}
+.script{font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;color:var(--gold);font-size:clamp(34px,10vw,46px);line-height:1;margin:10px 0 2px}
+.cover h1{font-size:clamp(32px,9vw,44px);margin:6px 0 12px}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.meta span{border:1px solid #ffffff40;border-radius:999px;padding:3px 12px;font-size:14px;color:#e6f2ec}
+.meta span.d{background:var(--red);border-color:var(--red);color:#fff}
+.scene{width:min(100%,360px);height:auto;margin:auto 0 0}
+.hint{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff30;border-radius:999px;padding:8px 18px;margin-top:10px;font-size:15px}
+.hint b{display:inline-block;animation:nudge 1.4s ease-in-out infinite;color:var(--gold)}
+@keyframes nudge{50%{transform:translateX(7px)}}
+
+/* 체크: 선물 꼬리표 */
+.tags{display:grid;gap:12px}
+.gtag{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:var(--snow);color:var(--ink);border-radius:14px 22px 22px 14px;padding:14px 16px 14px 14px;box-shadow:0 8px 20px #0006}
+.gtag::after{content:"";position:absolute;right:14px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--night);box-shadow:inset 0 0 0 2px #c9b98f}
+.gtag .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-size:22px}
+.gtag h3{font-size:19px;color:var(--red)}
+.gtag p{margin:2px 0 0;font-size:15px;color:var(--ink);padding-right:18px}
+
+/* 코스 */
+.tl{list-style:none;margin:0;padding:4px 0 0 4px;color:var(--ink)}
+.tl li{position:relative;display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;padding:0 0 18px 20px}
+.tl li::before{content:"";position:absolute;left:5px;top:20px;bottom:0;border-left:2px dotted #c9a64099}
+.tl li:last-child{padding-bottom:2px}
+.tl li:last-child::before{display:none}
+.tl li::after{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #d92b3a30}
+.tl li:nth-child(even)::after{background:var(--gold);box-shadow:0 0 0 3px #f3c45440}
+.tl time{font-weight:700;color:var(--red)}
+.tl span{font-size:17px}
+
+/* 비용 */
+.bars{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.row div{position:relative;height:32px;background:#ffffff12;border-radius:999px;overflow:hidden}
+.row i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--red2))}
+.row b{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;white-space:nowrap}
+.row.free b{color:var(--gold)}
+
+/* 장소 */
+.ph{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.orn{flex:none;position:relative;width:48px;height:52px}
+.orn svg{width:100%;height:100%}
+.orn b{position:absolute;left:0;right:0;top:20px;text-align:center;font-family:Jua,sans-serif;font-size:20px;color:#fff}
+.orn.g b{color:var(--pine)}
+.ph h2{font-size:clamp(23px,6.4vw,30px);margin:0}
+.area{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.area span{font-size:13px;color:var(--mint);border:1px solid #a8cdbd55;border-radius:999px;padding:1px 9px}
+.area span.hot{background:var(--red);border-color:var(--red);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stat{background:var(--snow);color:var(--ink);border-radius:16px;padding:10px 12px}
+.stat small{display:block;font-size:13px;color:var(--muted)}
+.stat strong{display:block;font-size:17px;line-height:1.3;color:var(--ink);font-weight:700}
+.list h3{font-size:17px;display:flex;align-items:center;gap:6px;margin:4px 0 6px}
+.list ul{list-style:none;margin:0 0 12px;padding:0}
+.list .bad ul{margin-bottom:0}
+.list li{position:relative;padding:7px 0 7px 22px;border-top:1px dashed #16302a22;font-size:16px}
+.list li:first-child{border-top:0}
+.list li::before{content:"";position:absolute;left:2px;top:13px;width:11px;height:11px;background:var(--pine2);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.list .bad h3{color:var(--red)}
+.list .bad li::before{background:var(--red);clip-path:circle(42%)}
+.list .good h3{color:var(--pine2)}
+.end{font-size:13px;color:var(--mint);margin-top:18px;text-align:center}
+
+/* 아래: 구슬 점 + 버튼 */
+.foot{position:relative;z-index:4;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--pine);padding:10px 12px max(10px,env(safe-area-inset-bottom,0px))}
+.foot button.nav{min-width:80px;min-height:44px;border-radius:999px;border:1px solid #ffffff40;background:transparent;color:#fff;font-size:16px}
+.foot #next{background:var(--red);border-color:var(--red)}
+.foot button.nav:disabled{opacity:.3;cursor:default}
+.prog{height:6px;border-radius:999px;background:#ffffff26;overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),#ffe08a);transition:width .25s}
+.count{display:block;text-align:center;font-size:13px;color:var(--mint);margin-top:4px}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}.snow{display:none}.hint b{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z"/></symbol>
+  <symbol id="snowflake" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/></g></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h9l4 4v16H6z"/><path d="M9 11h7M9 15h7M9 19h4"/></g></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6zM12 20c.3-3 2-6 4-6 3 0 6 2 6 6z"/></g></symbol>
+  <symbol id="cake" viewBox="0 0 24 24"><g fill="currentColor"><path d="M4 12h16v9H4z"/><path d="M11 5h2v5h-2z"/><circle cx="12" cy="3.5" r="1.5"/></g></symbol>
+  <symbol id="bauble" viewBox="0 0 48 52"><rect x="19" y="2" width="10" height="7" rx="2" fill="#c9a640"/><circle cx="24" cy="30" r="20" fill="currentColor"/><path d="M8 26 Q24 34 40 26" stroke="#ffffff55" stroke-width="2.5" fill="none"/><ellipse cx="16" cy="22" rx="4" ry="6" fill="#ffffff55"/></symbol>
+</svg>
+
+<div class="top">
+  <div class="lights" aria-hidden="true"></div>
+  <div class="tabs" id="tabs" aria-label="페이지 바로가기"></div>
+</div>
+
+<main class="deck" id="deck" tabindex="0" aria-label="옆으로 넘겨 보는 나들이 안내">
+  <section class="slide cover" data-t="표지">
+    <div class="in">
+      <div class="meta"><span class="d">12월 25일 금요일</span></div>
+      <p class="script">Merry Christmas</p>
+      <h1>다온이 · 다은이와<br>어디 갈까</h1>
+      <div class="meta"><span>어른 4</span><span>다온 35개월</span><span>다은 26개월</span><span>안양 · 송파 출발</span></div>
+      <svg class="scene" viewBox="0 0 360 250" role="img" aria-label="별이 빛나는 크리스마스트리와 선물 상자, 눈 덮인 언덕">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#f3c454" stop-opacity=".35"/><stop offset="1" stop-color="#f3c454" stop-opacity="0"/></radialGradient>
+          <linearGradient id="tr" x1="0" x2="1"><stop offset="0" stop-color="#23805d"/><stop offset="1" stop-color="#0f4a35"/></linearGradient>
+          <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe2d9"/></linearGradient>
+        </defs>
+        <circle cx="180" cy="140" r="130" fill="url(#glow)"/>
+        <path d="M0 200 Q90 170 180 190 T360 178 V250 H0Z" fill="#1b5a45" opacity=".55"/>
+        <path d="M0 218 Q110 192 200 210 T360 204 V250 H0Z" fill="url(#hill)"/>
+        <ellipse cx="180" cy="214" rx="78" ry="8" fill="#a7c4b7" opacity=".7"/>
+        <rect x="170" y="186" width="20" height="28" rx="2" fill="#6b3f22"/>
+        <path d="M180 38 L232 110 H208 L246 152 H218 L258 192 H102 L142 152 H114 L152 110 H128Z" fill="url(#tr)"/>
+        <path d="M180 38 L152 110 H164 L142 152 H156 L126 192 H180Z" fill="#0a3a28" opacity=".45"/>
+        <path d="M136 104 Q180 124 224 102" stroke="#f3c454" stroke-width="3" fill="none"/>
+        <path d="M122 148 Q180 172 238 146" stroke="#f3c454" stroke-width="3" fill="none"/>
+        <path d="M110 186 Q180 206 250 184" stroke="#f3c454" stroke-width="3" fill="none"/>
+        <g fill="#d92b3a"><circle cx="164" cy="92" r="6"/><circle cx="204" cy="132" r="6"/><circle cx="146" cy="170" r="6"/><circle cx="226" cy="176" r="6"/><circle cx="186" cy="158" r="5"/></g>
+        <g fill="#fff"><circle cx="196" cy="86" r="4"/><circle cx="160" cy="134" r="4"/><circle cx="190" cy="180" r="4"/><circle cx="232" cy="140" r="3.5"/></g>
+        <path d="M180 14 l7 15 16 1.5-12 10.5 4 16-15-9-15 9 4-16-12-10.5 16-1.5z" fill="#f3c454"/>
+        <rect x="86" y="190" width="36" height="28" rx="3" fill="#d92b3a"/><rect x="101" y="190" width="6" height="28" fill="#f3c454"/><rect x="86" y="200" width="36" height="5" fill="#f3c454"/>
+        <rect x="240" y="196" width="30" height="22" rx="3" fill="#fbfaf6"/><rect x="252" y="196" width="6" height="22" fill="#d92b3a"/>
+        <rect x="274" y="184" width="40" height="34" rx="3" fill="#f3c454"/><rect x="290" y="184" width="8" height="34" fill="#d92b3a"/><rect x="274" y="196" width="40" height="7" fill="#d92b3a"/>
+      </svg>
+      <div class="hint">옆으로 넘겨 보세요 <b aria-hidden="true">→</b></div>
+    </div>
+  </section>
+</main>
+
+<div class="drift" aria-hidden="true"><svg viewBox="0 0 360 22" preserveAspectRatio="none"><path d="M0 22 V12 Q30 2 60 10 T120 8 T180 11 T240 7 T300 11 T360 8 V22Z" fill="#fbfaf6"/></svg></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<div class="foot" id="foot">
+  <button class="nav" id="prev" type="button" aria-label="이전 페이지">‹ 이전</button>
+  <div><div class="prog" aria-hidden="true"><i id="prog"></i></div><span class="count" id="count" aria-live="polite"></span></div>
+  <button class="nav" id="next" type="button" aria-label="다음 페이지">다음 ›</button>
+</div>
+
+<script>
+{
+const checks=[
+["snowflake","많이 추워요","최저 영하 8도 예보 · 실내 위주로"],
+["doc","등본 사진 챙기기","36개월 미만 무료 입장 증빙"],
+["people","연휴 첫날, 혼잡","오픈 시간에 맞춰 도착"],
+["cake","다온이는 1월에 36개월","생일부터 아쿠아리움·원더파크 유료"]
+];
+const plans=[
+{tag:"1순위 · 중간",name:"과천 + 의왕",steps:[["10:00","원더파크 입장"],["12:30","의왕 아울렛 이동 · 점심"],["14:00","유아휴게실 · 낮잠 · 마켓"],["15:30","스노우 버블쇼"],["18:00","라이팅쇼 (선택)"]]},
+{tag:"안양 쪽",name:"스타필드 수원 트리",steps:[["10:30","9m 골드 트리 · 포토존"],["11:30","점심"],["13:00","별마당도서관 별빛 · 팝업북"],["14:00","무료 마술쇼 (선착순)"],["15:00","7층 놀이터 · 귀가"]]},
+{tag:"송파 쪽",name:"잠실 롯데월드몰",steps:[["09:50","주차 (일찍)"],["11:30","이른 점심"],["12:30","아쿠아리움 입장"],["13:30","산타 수중 공연"],["15:00","크리스마스 마켓 잠깐"]]},
+{tag:"가성비 · 중간",name:"국립과천과학관",steps:[["09:30","입장 · 유모차 무료 대여"],["10:00","공룡 놀이터 · 대형 블록"],["12:00","도시락 · 롯데리아"],["13:30","귀가 또는 의왕 버블쇼"]]}
+];
+const costs=[["트리 명소 5곳",0],["의왕 아울렛",0],["과천과학관",16000],["동물원",20000],["판교 미술관",24000],["원더파크",66000],["코엑스 아쿠아",71200],["롯데 아쿠아",96000]];
+const places=[
+{short:"원더파크",name:"서울대공원 원더파크 × 베베핀",area:["과천","중간"],hot:"1순위",
+stats:[["시간","10:00~18:00"],["어른 4명","약 66,000원"],["아이","무료 · 등본"],["주차","하루 6,000원"]],
+good:["36개월 미만 전용 놀이존","베베핀 포토존 · 오후 1시경 공연","유모차 반입 가능"],
+bad:["안에 식당 없음 · 재입장 불가 → 먹고 입장","3층은 양말 필수","정가 22,000원 → 키즈노트 등 미리 예매"]},
+{short:"의왕 아울렛",name:"롯데프리미엄아울렛 의왕",area:["의왕","안양 쪽"],hot:"분위기 최고",
+stats:[["시간","10:30~21:00"],["어른 4명","무료"],["버블쇼","14:30 · 15:30 · 16:30"],["라이팅쇼","18:00 · 19:00"]],
+good:["잔디광장 대형 트리 · 크리스마스 마켓","2층 유아휴게실 · 유모차 대여","키즈세트 식당 (이터스 8,900원)"],
+bad:["휴일 주차 진입 대기 김","주차는 30분 무료, 이후 구매액 연동","쇼 시간은 현장 공지 확인"]},
+{short:"과천과학관",name:"국립과천과학관",area:["과천","중간"],
+stats:[["시간","09:30~17:30"],["어른 4명","16,000원"],["아이","무료 (7세 미만)"],["주차","2시간 3,000원"]],
+good:["공룡 놀이터 · 대형 블록","1층 유모차 무료 대여 · 수유실","25일 정상 개관"],
+bad:["유아체험관 25일분 예약은 마감 가능성 큼","푸드코트 공사 중 → 도시락 · 롯데리아","천체투영관 36개월 미만 불가"]},
+{short:"롯데 아쿠아",name:"롯데월드 아쿠아리움",area:["잠실","송파 쪽"],
+stats:[["시간","10:00~22:00"],["어른 4명","96,000원~"],["아이","무료 · 등본"],["주차","4시간 4,800원"]],
+good:["13:30 산타 수중 공연 (12/27까지)","전 구간 평지 · 유모차 편함","17시 이후 1인 24,000원"],
+bad:["10시 전 도착 (작년 주차 1시간 대기)","출차 전 사전 정산 필수"]},
+{short:"코엑스 아쿠아",name:"코엑스 아쿠아리움",area:["삼성","송파 쪽"],
+stats:[["시간","10:00~20:00"],["어른 4명","71,200원"],["아이","무료 · 등본"],["주차","4시간 4,800원"]],
+good:["몰 안이라 식사 · 카페 편함","별마당도서관 트리 무료"],
+bad:["성탄절 오후 매우 혼잡","차량번호 등록 안 하면 시간당 6,000원","출구 에스컬레이터 구간 유모차 접기"]},
+{short:"판교 현대",name:"판교 현대백화점 + 어린이책미술관",area:["판교","중간"],
+stats:[["시간","10:30~20:30"],["어른 4명","24,000원 (미술관)"],["아이","무료"],["주차","미술관 표로 2시간"]],
+good:["층마다 뉴욕 크리스마스 포토존","25일 산타 망토 무료 대여 (9층)","5층 유아휴게실 · 유모차 대여"],
+bad:["본관 주차 혼잡 → 외부 임시주차장","미술관 표 바코드를 정산기에"]},
+{short:"동물원",name:"서울대공원 동물원",area:["과천","중간"],
+stats:[["시간","09:00~17:00"],["어른 4명","20,000원"],["아이","무료 (5세 이하)"],["입장 마감","16:00"]],
+good:["실내관 겨울 코스 (남미관 추천)","원더파크와 같은 주차장"],
+bad:["영하 8도 예보 → 짧게만","스카이리프트 12/27 운행 종료"]}
+];
+const xmas=[
+{short:"스타필드 수원",name:"스타필드 수원 골든 크리스마스",area:["수원","안양 쪽"],hot:"안양 쪽 추천",
+stats:[["시간","10:00~22:00"],["어른 4명","무료"],["마술쇼","14:00 · 17:00"],["주차","6시간 무료"]],
+good:["9m 골드 트리","별마당도서관 별빛 · 팝업북","3·7층 유아휴게실 · 7층 놀이터"],
+bad:["마술쇼 선착순 → 20~30분 일찍","송파에선 먼 편"]},
+{short:"스타필드 하남",name:"스타필드 하남 레고 크리스마스",area:["하남","송파 쪽"],hot:"송파 쪽 추천",
+stats:[["시간","10:00~22:00"],["어른 4명","무료"],["주차","무료"],["블록 놀이","2층 대기 없음"]],
+good:["9m 레고 트리 · 산타 포토존","유아휴게실 · 유모차 대여"],
+bad:["1층 체험존 웨이팅 매우 김","작은 레고 조각 삼킴 주의","안양에선 먼 편"]},
+{short:"잠실 마켓",name:"잠실 롯데타운 크리스마스 마켓",area:["잠실","송파 쪽"],
+stats:[["시간","11:30~22:00"],["어른 4명","무료"],["입장","현장 QR 대기"],["빠른 입장","1인 15,000원"]],
+good:["시계탑 · 회전목마 유럽풍 마켓","아쿠아리움과 하루 코스"],
+bad:["야외 · 많이 추움","안에 수유실 · 화장실 없음","붐비면 유모차보다 아기띠"]},
+{short:"더현대 서울",name:"더현대 서울 크리스마스 빌리지",area:["여의도","중간"],
+stats:[["시간","10:30~19:30"],["어른 4명","무료"],["입장","11:30 현장 웨이팅"],["유모차","반입 불가"]],
+good:["실내 뉴욕 거리 크리스마스 마을"],
+bad:["25일 사전예약 마감 · 대기 김","다은이(26개월)도 인원에 포함","아기띠 필수"]},
+{short:"뚝섬 마켓",name:"뚝섬 한강 크리스마스 마켓",area:["자양역","송파 쪽"],
+stats:[["기간","12/24~27"],["시간","14:00~21:00"],["어른 4명","무료"],["스노 샤워","15~20시 정각"]],
+good:["12m 트리 · 눈 내리는 스노 샤워","25일 무료 무드등 체험 15 · 18시","자양역 3번 출구 실내 연결"],
+bad:["야외 · 매우 추움","수유실 정보 없음"]}
+];
+const won=n=>n?n.toLocaleString("ko-KR")+"원":"무료";
+const $=id=>document.getElementById(id);
+const deck=$("deck");
+const use=id=>`<svg class="i" aria-hidden="true"><use href="#${id}"/></svg>`;
+const slide=(t,inner,cls="")=>`<section class="slide ${cls}" data-t="${t}"><div class="in">${inner}</div></section>`;
+let h=slide("꼭 확인",`<p class="kick">${use("star")} 출발 전에</p><h2>꼭 확인하세요</h2><p class="sub">네 가지만 기억하면 돼요</p><div class="tags">${checks.map(([ic,t,p])=>`<div class="gtag"><span class="ic">${use(ic)}</span><div><h3>${t}</h3><p>${p}</p></div></div>`).join("")}</div>`);
+h+=plans.map((p,i)=>slide(p.name,`<p class="kick">${use("star")} 추천 코스 ${i+1} / ${plans.length} · ${p.tag}</p><h2>${p.name}</h2><p class="sub">${i?"\u00a0":"이동 시간은 대략적인 값이에요"}</p><div class="paper"><ol class="tl">${p.steps.map(([t,s])=>`<li><time>${t}</time><span>${s}</span></li>`).join("")}</ol></div>`)).join("");
+const max=Math.max(...costs.map(c=>c[1]));
+h+=slide("비용",`<p class="kick">${use("star")} 어른 4명 기준</p><h2>입장료 비교</h2><p class="sub">다온 · 다은 모두 무료 · 주차비 · 식비 제외</p><div class="bars">${costs.map(([n,v])=>`<div class="row${v?"":" free"}"><span>${n}</span><div><i style="width:${v?Math.max(v/max*100,6):0}%"></i><b>${won(v)}</b></div></div>`).join("")}</div>`);
+const card=(p,i,n,label,col)=>slide(p.short,`<p class="kick">${use("star")} ${label} ${i+1} / ${n}</p>
+<div class="ph"><span class="orn${col==="#f3c454"?" g":""}" style="color:${col}"><svg viewBox="0 0 48 52" aria-hidden="true"><use href="#bauble"/></svg><b>${i+1}</b></span><div><h2>${p.name}</h2><div class="area">${p.hot?`<span class="hot">${p.hot}</span>`:""}${p.area.map(a=>`<span>${a}</span>`).join("")}</div></div></div>
+<div class="stats">${p.stats.map(([k,v])=>`<div class="stat"><small>${k}</small><strong>${v}</strong></div>`).join("")}</div>
+<div class="paper list"><div class="good"><h3>${use("star")} 좋아요</h3><ul>${p.good.map(t=>`<li>${t}</li>`).join("")}</ul></div><div class="bad"><h3>${use("snowflake")} 주의</h3><ul>${p.bad.map(t=>`<li>${t}</li>`).join("")}</ul></div></div>`);
+h+=places.map((p,i)=>card(p,i,places.length,"장소",p.hot?"#d92b3a":"#1f6b50")).join("");
+h+=xmas.map((p,i)=>card(p,i,xmas.length,"트리 · 마켓 명소","#f3c454")).join("");
+deck.insertAdjacentHTML("beforeend",h);
+deck.lastElementChild.querySelector(".in").insertAdjacentHTML("beforeend",'<p class="end">네이버 블로그 후기 약 110건 (2026년 11~12월) 기준 · 출발 전 공식 안내 확인</p>');
+const slides=[...deck.querySelectorAll(".slide")];
+const tabs=$("tabs");
+tabs.innerHTML=slides.map((s,i)=>`<button type="button" data-i="${i}">${s.dataset.t}</button>`).join("");
+const btns=[...tabs.children];
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur=-1;
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:calm?"auto":"smooth"})};
+const mark=i=>{if(i===cur)return;cur=i;
+ btns.forEach((b,j)=>b.setAttribute("aria-current",j===i));
+ $("prog").style.width=((i+1)/slides.length*100)+"%";
+ const b=btns[i];tabs.scrollTo({left:b.offsetLeft-(tabs.clientWidth-b.offsetWidth)/2,behavior:calm?"auto":"smooth"});
+ $("count").textContent=`${i+1} / ${slides.length} · ${slides[i].dataset.t}`;
+ $("prev").disabled=i===0;$("next").disabled=i===slides.length-1;
+ try{sessionStorage.setItem("xmas-slide",i)}catch(e){}};
+deck.addEventListener("scroll",()=>mark(Math.round(deck.scrollLeft/deck.clientWidth)),{passive:true});
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+$("prev").addEventListener("click",()=>go(cur-1));
+$("next").addEventListener("click",()=>go(cur+1));
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+const footRO=new ResizeObserver(()=>{document.documentElement.style.setProperty("--fh",$("foot").offsetHeight+"px");if(cur>=0)deck.scrollLeft=cur*deck.clientWidth});
+footRO.observe($("foot"));footRO.observe(deck);
+let start=0;try{start=+sessionStorage.getItem("xmas-slide")||0}catch(e){}
+mark(start);if(start)deck.scrollLeft=start*deck.clientWidth;
+if(!calm){$("snow").innerHTML=Array.from({length:34},()=>{const s=2+Math.random()*4;return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*12}s"></i>`}).join("")}
+}
+</script>
+</body>
+</html>
