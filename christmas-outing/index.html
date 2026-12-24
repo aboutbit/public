@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>성탄절 아이랑 나들이</title>
-<meta name="claude:search" content="두 돌 무렵 아이 둘과 어른 넷이 크리스마스 당일에 갈 만한 수도권 나들이 장소를 옆으로 넘겨 보는 카드로 정리한 모바일 안내. 장소별 운영 시간, 어른 4명 입장료, 주차, 좋은 점과 주의할 점, 추천 하루 코스, 트리와 크리스마스 마켓 명소를 담았다. 전구 장식과 눈 내리는 밤, 짙은 초록과 빨강, 금색으로 꾸민 스와이프형 가족 나들이 가이드.">
+<meta name="claude:search" content="두 돌 무렵 아이 둘과 어른 넷이 크리스마스 당일에 갈 만한 수도권 나들이 장소를 옆으로 넘겨 보는 카드로 정리한 모바일 안내. 장소별 운영 시간, 어른 4명 입장료, 주차, 좋은 점과 주의할 점, 추천 하루 코스, 트리와 크리스마스 마켓 명소, 장소별 블로그 사진 후기 링크를 담았다. 전구 장식과 눈 내리는 밤, 짙은 초록과 빨강, 금색으로 꾸민 스와이프형 가족 나들이 가이드.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
@@ -106,6 +106,14 @@ svg.i{width:1em;height:1em;vertical-align:-.12em}
 .list .bad h3{color:var(--red)}
 .list .bad li::before{background:var(--red);clip-path:circle(42%)}
 .list .good h3{color:var(--pine2)}
+.revs{margin-top:14px}
+.revs h3{font-size:17px;color:var(--gold);display:flex;align-items:center;gap:6px;margin:0 0 8px}
+.rev{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:8px 14px;margin-bottom:8px;border:1px solid #f3c45466;border-radius:16px;background:#ffffff0d;color:#fff;text-decoration:none}
+.rev:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.rev strong{display:block;font-size:16px;font-weight:700}
+.rev small{display:block;font-size:13px;color:var(--mint)}
+.rev b{color:var(--gold);font-size:14px;white-space:nowrap}
+.revs p{font-size:13px;color:var(--mint);margin:2px 0 0}
 .end{font-size:13px;color:var(--mint);margin-top:18px;text-align:center}
 
 /* 아래: 구슬 점 + 버튼 */
@@ -127,6 +135,7 @@ svg.i{width:1em;height:1em;vertical-align:-.12em}
   <symbol id="people" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6zM12 20c.3-3 2-6 4-6 3 0 6 2 6 6z"/></g></symbol>
   <symbol id="cake" viewBox="0 0 24 24"><g fill="currentColor"><path d="M4 12h16v9H4z"/><path d="M11 5h2v5h-2z"/><circle cx="12" cy="3.5" r="1.5"/></g></symbol>
   <symbol id="bauble" viewBox="0 0 48 52"><rect x="19" y="2" width="10" height="7" rx="2" fill="#c9a640"/><circle cx="24" cy="30" r="20" fill="currentColor"/><path d="M8 26 Q24 34 40 26" stroke="#ffffff55" stroke-width="2.5" fill="none"/><ellipse cx="16" cy="22" rx="4" ry="6" fill="#ffffff55"/></symbol>
+  <symbol id="cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></g></symbol>
 </svg>
 
 <div class="top">
@@ -194,49 +203,49 @@ const plans=[
 ];
 const costs=[["트리 명소 5곳",0],["의왕 아울렛",0],["과천과학관",16000],["동물원",20000],["판교 미술관",24000],["원더파크",66000],["코엑스 아쿠아",71200],["롯데 아쿠아",96000]];
 const places=[
-{short:"원더파크",name:"서울대공원 원더파크 × 베베핀",area:["과천","중간"],hot:"1순위",
+{short:"원더파크",rev:[["24개월 아기", "사진 39장 · 12/11", "qkr2292/224513016770"], ["주말 방문", "사진 33장 · 12/23", "luv_jhg/224527459226"]],name:"서울대공원 원더파크 × 베베핀",area:["과천","중간"],hot:"1순위",
 stats:[["시간","10:00~18:00"],["어른 4명","약 66,000원"],["아이","무료 · 등본"],["주차","하루 6,000원"]],
 good:["36개월 미만 전용 놀이존","베베핀 포토존 · 오후 1시경 공연","유모차 반입 가능"],
 bad:["안에 식당 없음 · 재입장 불가 → 먹고 입장","3층은 양말 필수","정가 22,000원 → 키즈노트 등 미리 예매"]},
-{short:"의왕 아울렛",name:"롯데프리미엄아울렛 의왕",area:["의왕","안양 쪽"],hot:"분위기 최고",
+{short:"의왕 아울렛",rev:[["버블쇼 · 4개월 아기", "사진 26장 · 12/23", "bo_m93/224528442399"], ["드림 라이트 가든 · 22개월", "사진 14장 · 12/17", "yyop111/224520104401"]],name:"롯데프리미엄아울렛 의왕",area:["의왕","안양 쪽"],hot:"분위기 최고",
 stats:[["시간","10:30~21:00"],["어른 4명","무료"],["버블쇼","14:30 · 15:30 · 16:30"],["라이팅쇼","18:00 · 19:00"]],
 good:["잔디광장 대형 트리 · 크리스마스 마켓","2층 유아휴게실 · 유모차 대여","키즈세트 식당 (이터스 8,900원)"],
 bad:["휴일 주차 진입 대기 김","주차는 30분 무료, 이후 구매액 연동","쇼 시간은 현장 공지 확인"]},
-{short:"과천과학관",name:"국립과천과학관",area:["과천","중간"],
+{short:"과천과학관",rev:[["두 돌 아기 · 주말", "사진 58장 · 12/4", "wonhee_illust/224503534281"], ["쌍둥이 아기 · 평일", "사진 27장 · 12/17", "happyhdw25/224520772105"]],name:"국립과천과학관",area:["과천","중간"],
 stats:[["시간","09:30~17:30"],["어른 4명","16,000원"],["아이","무료 (7세 미만)"],["주차","2시간 3,000원"]],
 good:["공룡 놀이터 · 대형 블록","1층 유모차 무료 대여 · 수유실","25일 정상 개관"],
 bad:["유아체험관 25일분 예약은 마감 가능성 큼","푸드코트 공사 중 → 도시락 · 롯데리아","천체투영관 36개월 미만 불가"]},
-{short:"롯데 아쿠아",name:"롯데월드 아쿠아리움",area:["잠실","송파 쪽"],
+{short:"롯데 아쿠아",rev:[["두 돌 아기", "사진 28장 · 12/17", "oohahchaos/224520183609"], ["35개월 아기", "사진 15장 · 12/22", "rhtlrud6/224526373900"]],name:"롯데월드 아쿠아리움",area:["잠실","송파 쪽"],
 stats:[["시간","10:00~22:00"],["어른 4명","96,000원~"],["아이","무료 · 등본"],["주차","4시간 4,800원"]],
 good:["13:30 산타 수중 공연 (12/27까지)","전 구간 평지 · 유모차 편함","17시 이후 1인 24,000원"],
 bad:["10시 전 도착 (작년 주차 1시간 대기)","출차 전 사전 정산 필수"]},
-{short:"코엑스 아쿠아",name:"코엑스 아쿠아리움",area:["삼성","송파 쪽"],
+{short:"코엑스 아쿠아",rev:[["30개월 · 7개월 아이", "사진 41장 · 12/14", "tnwjd6958/224515523619"], ["아기랑 · 유모차 동선", "사진 23장 · 12/8", "doctor-kick/224507912157"]],name:"코엑스 아쿠아리움",area:["삼성","송파 쪽"],
 stats:[["시간","10:00~20:00"],["어른 4명","71,200원"],["아이","무료 · 등본"],["주차","4시간 4,800원"]],
 good:["몰 안이라 식사 · 카페 편함","별마당도서관 트리 무료"],
 bad:["성탄절 오후 매우 혼잡","차량번호 등록 안 하면 시간당 6,000원","출구 에스컬레이터 구간 유모차 접기"]},
-{short:"판교 현대",name:"판교 현대백화점 + 어린이책미술관",area:["판교","중간"],
+{short:"판교 현대",rev:[["세 돌 아이 · 미술관", "사진 43장 · 12/21", "wooha_log/224524466935"], ["19개월 아기 · 주차 팁", "사진 29장 · 12/18", "daehyun_jihyun/224500344107"]],name:"판교 현대백화점 + 어린이책미술관",area:["판교","중간"],
 stats:[["시간","10:30~20:30"],["어른 4명","24,000원 (미술관)"],["아이","무료"],["주차","미술관 표로 2시간"]],
 good:["층마다 뉴욕 크리스마스 포토존","25일 산타 망토 무료 대여 (9층)","5층 유아휴게실 · 유모차 대여"],
 bad:["본관 주차 혼잡 → 외부 임시주차장","미술관 표 바코드를 정산기에"]},
-{short:"동물원",name:"서울대공원 동물원",area:["과천","중간"],
+{short:"동물원",rev:[["겨울 · 아기쉼터", "사진 18장 · 12/13", "kkt5959/224514633149"], ["33개월 아이 · 리프트", "사진 18장 · 12/2", "1026dmswls/224500513052"]],name:"서울대공원 동물원",area:["과천","중간"],
 stats:[["시간","09:00~17:00"],["어른 4명","20,000원"],["아이","무료 (5세 이하)"],["입장 마감","16:00"]],
 good:["실내관 겨울 코스 (남미관 추천)","원더파크와 같은 주차장"],
 bad:["영하 8도 예보 → 짧게만","스카이리프트 12/27 운행 종료"]}
 ];
 const xmas=[
-{short:"스타필드 수원",name:"스타필드 수원 골든 크리스마스",area:["수원","안양 쪽"],hot:"안양 쪽 추천",
+{short:"스타필드 수원",rev:[["트리 · 팝업북 전시", "사진 44장 · 12/23", "laughingmommy/224528650585"], ["아이랑 오픈런", "사진 30장 · 12/14", "wldbsflsk/224514987621"]],name:"스타필드 수원 골든 크리스마스",area:["수원","안양 쪽"],hot:"안양 쪽 추천",
 stats:[["시간","10:00~22:00"],["어른 4명","무료"],["마술쇼","14:00 · 17:00"],["주차","6시간 무료"]],
 good:["9m 골드 트리","별마당도서관 별빛 · 팝업북","3·7층 유아휴게실 · 7층 놀이터"],
 bad:["마술쇼 선착순 → 20~30분 일찍","송파에선 먼 편"]},
-{short:"스타필드 하남",name:"스타필드 하남 레고 크리스마스",area:["하남","송파 쪽"],hot:"송파 쪽 추천",
+{short:"스타필드 하남",rev:[["30개월 아기", "사진 21장 · 12/8", "dgr858/224509194647"], ["21개월 아기", "사진 24장 · 11/29", "ggomulbbokbbok/224497236773"]],name:"스타필드 하남 레고 크리스마스",area:["하남","송파 쪽"],hot:"송파 쪽 추천",
 stats:[["시간","10:00~22:00"],["어른 4명","무료"],["주차","무료"],["블록 놀이","2층 대기 없음"]],
 good:["9m 레고 트리 · 산타 포토존","유아휴게실 · 유모차 대여"],
 bad:["1층 체험존 웨이팅 매우 김","작은 레고 조각 삼킴 주의","안양에선 먼 편"]},
-{short:"잠실 마켓",name:"잠실 롯데타운 크리스마스 마켓",area:["잠실","송파 쪽"],
+{short:"잠실 마켓",rev:[["6개월 아기 · 회전목마", "사진 28장 · 12/13", "mood_of_rua/224513957470"], ["유모차 · 현장 입장", "사진 22장 · 12/21", "wjenny96/224525635292"]],name:"잠실 롯데타운 크리스마스 마켓",area:["잠실","송파 쪽"],
 stats:[["시간","11:30~22:00"],["어른 4명","무료"],["입장","현장 QR 대기"],["빠른 입장","1인 15,000원"]],
 good:["시계탑 · 회전목마 유럽풍 마켓","아쿠아리움과 하루 코스"],
 bad:["야외 · 많이 추움","안에 수유실 · 화장실 없음","붐비면 유모차보다 아기띠"]},
-{short:"더현대 서울",name:"더현대 서울 크리스마스 빌리지",area:["여의도","중간"],
+{short:"더현대 서울",rev:[["아기랑 · 예약 팁", "사진 19장 · 12/12", "eatthecrust/224513943547"], ["평일 웨이팅 · 수유실", "사진 20장 · 12/17", "hyon2224/224520539282"]],name:"더현대 서울 크리스마스 빌리지",area:["여의도","중간"],
 stats:[["시간","10:30~19:30"],["어른 4명","무료"],["입장","11:30 현장 웨이팅"],["유모차","반입 불가"]],
 good:["실내 뉴욕 거리 크리스마스 마을"],
 bad:["25일 사전예약 마감 · 대기 김","다은이(26개월)도 인원에 포함","아기띠 필수"]},
@@ -257,11 +266,12 @@ h+=slide("비용",`<p class="kick">${use("star")} 어른 4명 기준</p><h2>입�
 const card=(p,i,n,label,col)=>slide(p.short,`<p class="kick">${use("star")} ${label} ${i+1} / ${n}</p>
 <div class="ph"><span class="orn${col==="#f3c454"?" g":""}" style="color:${col}"><svg viewBox="0 0 48 52" aria-hidden="true"><use href="#bauble"/></svg><b>${i+1}</b></span><div><h2>${p.name}</h2><div class="area">${p.hot?`<span class="hot">${p.hot}</span>`:""}${p.area.map(a=>`<span>${a}</span>`).join("")}</div></div></div>
 <div class="stats">${p.stats.map(([k,v])=>`<div class="stat"><small>${k}</small><strong>${v}</strong></div>`).join("")}</div>
-<div class="paper list"><div class="good"><h3>${use("star")} 좋아요</h3><ul>${p.good.map(t=>`<li>${t}</li>`).join("")}</ul></div><div class="bad"><h3>${use("snowflake")} 주의</h3><ul>${p.bad.map(t=>`<li>${t}</li>`).join("")}</ul></div></div>`);
+<div class="paper list"><div class="good"><h3>${use("star")} 좋아요</h3><ul>${p.good.map(t=>`<li>${t}</li>`).join("")}</ul></div><div class="bad"><h3>${use("snowflake")} 주의</h3><ul>${p.bad.map(t=>`<li>${t}</li>`).join("")}</ul></div></div>
+<div class="revs"><h3>${use("cam")} 사진 후기</h3>${p.rev?p.rev.map(([a,b,u])=>`<a class="rev" href="https://m.blog.naver.com/${u}" target="_blank" rel="noopener"><span><strong>${a}</strong><small>네이버 블로그 · ${b}</small></span><b>보기 ›</b></a>`).join(""):`<p>24일에 열리는 행사라 아직 다녀온 후기가 없어요</p>`}</div>`);
 h+=places.map((p,i)=>card(p,i,places.length,"장소",p.hot?"#d92b3a":"#1f6b50")).join("");
 h+=xmas.map((p,i)=>card(p,i,xmas.length,"트리 · 마켓 명소","#f3c454")).join("");
 deck.insertAdjacentHTML("beforeend",h);
-deck.lastElementChild.querySelector(".in").insertAdjacentHTML("beforeend",'<p class="end">네이버 블로그 후기 약 110건 (2026년 11~12월) 기준 · 출발 전 공식 안내 확인</p>');
+deck.lastElementChild.querySelector(".in").insertAdjacentHTML("beforeend",'<p class="end">네이버 블로그 후기 약 110건 (2026년 11~12월) 기준 · 출발 전 공식 안내 확인<br>사진 후기는 직접 다녀온 2026년 11~12월 글만 골랐어요. 사진은 각 블로그에서 보세요</p>');
 const slides=[...deck.querySelectorAll(".slide")];
 const tabs=$("tabs");
 tabs.innerHTML=slides.map((s,i)=>`<button type="button" data-i="${i}">${s.dataset.t}</button>`).join("");
